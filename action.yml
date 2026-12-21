@@ -89,7 +89,7 @@ inputs:
     default: "false"
   sign-image:
     description: Image with cosign, crane, jq and syft that signs the image and scans it.
-    default: registry.gitlab.com/osscontainertools/components/kaniko/sign:release-40e0333c53d4eb217690994caa4c85183549f2fd@sha256:9f9e57a8d8b34dfc95ddcb034bc5288961441227875575f4d6f28bddf1b364e6
+    default: registry.gitlab.com/osscontainertools/components/kaniko/sign:release-c971541a396fd1692523d6ffe177bd3f9285819e@sha256:a8d82054fb7289bb38e7a2b210ecc7c302aecac60afe5cef9923c3fef6893b2e
   merge-image:
     description: Image with crane and jq that merges the platforms into one index.
     default: registry.gitlab.com/osscontainertools/components/kaniko/merge:release-11b74ff77aae51e40166744b2c6e062c81633b84@sha256:322a2281f783d403be2b63ce88281f6ee54e9e08644d8f94628b5e23cdf6c4c8
