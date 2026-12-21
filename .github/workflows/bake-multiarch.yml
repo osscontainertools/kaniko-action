@@ -155,8 +155,8 @@ jobs:
           INPUT_PREDEFINED_ANNOTATIONS: "true"
           INPUT_RETRIES: "3"
           INPUT_EXTRA_ARGS: ""
-          INPUT_IMAGE: ghcr.io/osscontainertools/kaniko:v1.29.3-debug@sha256:b9229ece04c20943b9e18b01d7d9872ad65dcc633681a5109022f65b545c02a9
-          INPUT_BOOTSTRAP_IMAGE: ghcr.io/osscontainertools/kaniko:v1.29.3-bootstrap@sha256:a1f997286d55d21fc76d4651505fd0587771008c4ef8b6dc42e04d4a8a86c17a
+          INPUT_IMAGE: ghcr.io/osscontainertools/kaniko:v1.29.4-debug@sha256:7530b84d61662a85932d563bfc100cfa81918ec50d3ec6c779b87c30caa660df
+          INPUT_BOOTSTRAP_IMAGE: ghcr.io/osscontainertools/kaniko:v1.29.4-bootstrap@sha256:66209e14c01ef6ee12758ecba84ea12ba1383be9d5c391afbb7064c340afab6e
           # The merge job signs.
           INPUT_COSIGN: "off"
           INPUT_COSIGN_KEY: ""
