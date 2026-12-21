@@ -7,7 +7,7 @@ branding:
 
 inputs:
   bakefile:
-    description: Path to the [bakefile](https://github.com/osscontainertools/kaniko/blob/v1.29.3/docs/bakefile.md), relative to the workspace. Needs a checkout.
+    description: Path to the [bakefile](https://github.com/osscontainertools/kaniko/blob/v1.29.4/docs/bakefile.md), relative to the workspace. Needs a checkout.
     default: kaniko-bake.hcl
   targets:
     description: Bakefile targets to build, separated by spaces. Empty builds every target.
@@ -34,10 +34,10 @@ inputs:
     description: Offer `github-token` to `RUN --mount=type=secret,id=github_token`, and as a `.netrc` for this GitHub instance to `id=netrc`, for private dependencies on GitHub. Only the `RUN` steps that mount it see it, and it never ends up in the images.
     default: "false"
   profile-preview:
-    description: Enable kaniko's [Preview profile](https://github.com/osscontainertools/kaniko/blob/v1.29.3/docs/feature-flags.md#preview), the feature flags that become default in the next release. Feature flags set in the environment win.
+    description: Enable kaniko's [Preview profile](https://github.com/osscontainertools/kaniko/blob/v1.29.4/docs/feature-flags.md#preview), the feature flags that become default in the next release. Feature flags set in the environment win.
     default: "false"
   profile-buildkit:
-    description: Enable kaniko's [BuildKit compatibility profile](https://github.com/osscontainertools/kaniko/blob/v1.29.3/docs/feature-flags.md#buildkit-compatibility), which follows the Dockerfile specification where kaniko historically does not. Feature flags set in the environment win.
+    description: Enable kaniko's [BuildKit compatibility profile](https://github.com/osscontainertools/kaniko/blob/v1.29.4/docs/feature-flags.md#buildkit-compatibility), which follows the Dockerfile specification where kaniko historically does not. Feature flags set in the environment win.
     default: "false"
   telemetry:
     description: "Where to send a trace of the build: `off`, `firn` or `custom`. `firn` and `custom` need `id-token: write`."
@@ -65,13 +65,13 @@ inputs:
     default: ""
   image:
     description: kaniko debug image to run the build in, when the job does not already run in a kaniko image. On Kubernetes, run the job in an image that also has crane and jq, such as the GitLab component's [bake image](https://gitlab.com/osscontainertools/components/kaniko/-/blob/main/images/bake/Dockerfile).
-    default: ghcr.io/osscontainertools/kaniko:v1.29.3-debug@sha256:b9229ece04c20943b9e18b01d7d9872ad65dcc633681a5109022f65b545c02a9
+    default: ghcr.io/osscontainertools/kaniko:v1.29.4-debug@sha256:7530b84d61662a85932d563bfc100cfa81918ec50d3ec6c779b87c30caa660df
   bootstrap:
     description: Build images that have files in `/kaniko` or `/busybox`, such as kaniko itself. Runs in `bootstrap-image` with `KANIKO_DIR=/kaniko2`.
     default: "false"
   bootstrap-image:
     description: kaniko bootstrap image to run the build in, with `bootstrap` enabled.
-    default: ghcr.io/osscontainertools/kaniko:v1.29.3-bootstrap@sha256:a1f997286d55d21fc76d4651505fd0587771008c4ef8b6dc42e04d4a8a86c17a
+    default: ghcr.io/osscontainertools/kaniko:v1.29.4-bootstrap@sha256:66209e14c01ef6ee12758ecba84ea12ba1383be9d5c391afbb7064c340afab6e
   cosign:
     description: "Sign the pushed images with cosign: `off`, `keyless` or `key`. `keyless` signs with the job's ID token through Sigstore's public Fulcio and needs `id-token: write`. `key` signs with `cosign-key`. Needs a runner with Docker."
     default: "off"

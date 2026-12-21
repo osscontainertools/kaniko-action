@@ -31,7 +31,7 @@ The action works the same on GitHub's hosted runners and on Kubernetes runners w
 jobs:
   image:
     runs-on: arc-runner-set
-    container: ghcr.io/osscontainertools/kaniko:v1.29.3-debug
+    container: ghcr.io/osscontainertools/kaniko:v1.29.4-debug
     steps:
       - uses: osscontainertools/kaniko-action@65efe1c54166f81069a1bedaa1797b92dace7859 # v1.1.1
 ```
@@ -75,7 +75,7 @@ By default it builds `linux/amd64` and `linux/arm64` on GitHub's `ubuntu-26.04` 
 
 ## Bake several images
 
-The `bake` action runs kaniko's `executor bake`. It builds several targets of a [bakefile](https://github.com/osscontainertools/kaniko/blob/v1.29.3/docs/bakefile.md) in one step, `kaniko-bake.hcl` in the workspace by default. Each target names its Dockerfile stage, destination and build args:
+The `bake` action runs kaniko's `executor bake`. It builds several targets of a [bakefile](https://github.com/osscontainertools/kaniko/blob/v1.29.4/docs/bakefile.md) in one step, `kaniko-bake.hcl` in the workspace by default. Each target names its Dockerfile stage, destination and build args:
 
 ```hcl
 target "app" {
