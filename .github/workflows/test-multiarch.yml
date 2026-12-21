@@ -1,7 +1,7 @@
 # Multi-arch at native speed: the reusable workflow builds each platform on its
 # own runner and merges them into one index. Later jobs read the index from the
 # `image` output. A user writes
-# `uses: osscontainertools/kaniko-action/.github/workflows/multiarch.yml@65efe1c54166f81069a1bedaa1797b92dace7859 # v1.1.1`.
+# `uses: osscontainertools/kaniko-action/.github/workflows/multiarch.yml@b4f1b6df7cb68cd5c6b98261dc52e83575a6c36a # v1.1.2`.
 # The merge job signs the index keylessly and attaches an SBOM to each platform.
 # The runners share no registry but ghcr.io, so pull requests from forks skip it.
 name: test-multiarch
