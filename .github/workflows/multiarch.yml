@@ -83,6 +83,10 @@ on:
         description: Runner label for each platform, as a JSON object.
         type: string
         default: '{"linux/amd64": "ubuntu-26.04", "linux/arm64": "ubuntu-26.04-arm"}'
+      merge-runner:
+        description: Runner label for the merge job. Empty uses the first platform's runner.
+        type: string
+        default: ""
       merge-image:
         description: Image with crane and jq that merges the platforms into one index.
         type: string
@@ -169,7 +173,7 @@ jobs:
   merge:
     if: inputs.push
     needs: build
-    runs-on: ubuntu-26.04
+    runs-on: ${{ inputs.merge-runner || fromJSON(inputs.runners)[fromJSON(inputs.platforms)[0]] }}
     outputs:
       image: ${{ steps.merge.outputs.image }}
     steps:
